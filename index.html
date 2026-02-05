@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gold Soldier Gaming - Hub PUBG Mobile - Résultats 1V1, TDM, Classique, Spray et WOW">
+    <meta name="keywords" content="PUBG Mobile, gaming, gold soldier, 1v1, TDM, battle royale">
+    <title>Gold Soldier Gaming - PUBG Mobile Hub</title>
+    
+    <!-- Google Fonts - Typographies gaming distinctives -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           VARIABLES CSS - THÈME OR GAMING PUBG
+           ============================================ */
+        :root {
+            --gold-primary: #FFD700;
+            --gold-dark: #B8860B;
+            --gold-light: #FFF4B3;
+            --gold-glow: rgba(255, 215, 0, 0.4);
+            --orange-accent: #FF6B00;
+            --black-bg: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2a2a2a;
+            --light-gray: #888;
+            --white: #ffffff;
+            
+            /* Typographies */
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-medium: 0.4s ease;
+            --transition-slow: 0.6s ease;
+        }
+        
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--black-bg);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Effet de grain subtil pour ambiance gaming */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 0, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* ============================================
+           HEADER & NAVIGATION
+           ============================================ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--gold-primary);
+            z-index: 1000;
+            padding: var(--spacing-sm) 0;
+            box-shadow: 0 4px 20px var(--gold-glow);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 
+                0 0 10px var(--gold-glow),
+                0 0 20px var(--gold-glow),
+                0 0 30px var(--gold-glow);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        .logo-subtitle {
+            display: block;
+            font-size: 0.5em;
+            color: var(--orange-accent);
+            letter-spacing: 3px;
+            margin-top: -5px;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 10px var(--gold-glow), 0 0 20px var(--gold-glow); }
+            50% { text-shadow: 0 0 20px var(--gold-glow), 0 0 30px var(--gold-glow), 0 0 40px var(--gold-glow); }
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color var(--transition-fast);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: width var(--transition-medium);
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+        
+        nav a:hover {
+            color: var(--gold-primary);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Menu burger pour mobile */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .burger-menu span {
+            width: 30px;
+            height: 3px;
+            background: var(--gold-primary);
+            transition: all var(--transition-fast);
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+        
+        /* ============================================
+           HERO SECTION - PUBG THEMED
+           ============================================ */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: 
+                linear-gradient(135deg, rgba(10, 10, 10, 0.7) 0%, rgba(26, 26, 26, 0.85) 100%),
+                url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAGQAeADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAAAAECAwQFBgcI') center/cover;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, var(--black-bg) 100%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 0 var(--spacing-md);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: var(--spacing-sm);
+            text-shadow: 
+                0 0 20px var(--gold-glow),
+                0 0 40px var(--gold-glow),
+                0 4px 8px rgba(0, 0, 0, 0.8);
+            animation: glowTitle 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glowTitle {
+            from { text-shadow: 0 0 20px var(--gold-glow), 0 0 40px var(--gold-glow), 0 4px 8px rgba(0, 0, 0, 0.8); }
+            to { text-shadow: 0 0 30px var(--gold-glow), 0 0 60px var(--gold-glow), 0 0 80px var(--gold-glow), 0 4px 8px rgba(0, 0, 0, 0.8); }
+        }
+        
+        .hero h2 {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            color: var(--gold-light);
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .hero h3 {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 400;
+            color: var(--orange-accent);
+            margin-bottom: var(--spacing-lg);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--orange-accent) 100%);
+            color: var(--black-bg);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-medium);
+            box-shadow: 
+                0 8px 25px rgba(255, 215, 0, 0.3),
+                0 0 40px var(--gold-glow);
+            animation: fadeInUp 1s ease-out 0.7s both;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left var(--transition-slow);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 12px 35px rgba(255, 215, 0, 0.5),
+                0 0 60px var(--gold-glow);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        /* ============================================
+           SECTIONS COMMUNES
+           ============================================ */
+        section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), var(--orange-accent), transparent);
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+        
+        /* ============================================
+           GALERIE MÉDIAS PUBG
+           ============================================ */
+        .gallery {
+            background: var(--dark-gray);
+            position: relative;
+        }
+        
+        .add-media-button {
+            display: block;
+            margin: 0 auto var(--spacing-lg);
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--orange-accent) 100%);
+            color: var(--black-bg);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        .add-media-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.5);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .media-item {
+            position: relative;
+            background: var(--medium-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all var(--transition-medium);
+            border: 2px solid transparent;
+            animation: fadeInScale 0.5s ease-out both;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .media-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-primary);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.5),
+                0 0 30px var(--gold-glow);
+        }
+        
+        .media-item img,
+        .media-item video {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform var(--transition-slow);
+        }
+        
+        .media-item:hover img,
+        .media-item:hover video {
+            transform: scale(1.1);
+        }
+        
+        .media-item iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+        }
+        
+        .media-info {
+            padding: var(--spacing-sm);
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+        }
+        
+        .media-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--gold-primary);
+            color: var(--black-bg);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        
+        .media-category.tdm {
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+            color: var(--white);
+        }
+        
+        .media-category.classique {
+            background: linear-gradient(135deg, var(--gold-primary), var(--orange-accent));
+        }
+        
+        .media-category.spray {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: var(--white);
+        }
+        
+        .media-category.wow {
+            background: linear-gradient(135deg, #9C27B0, #6A1B9A);
+            color: var(--white);
+        }
+        
+        .media-category.resultat-1v1 {
+            background: linear-gradient(135deg, #FF6B00, #FF8C00);
+            color: var(--white);
+        }
+        
+        .media-item h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .media-item p {
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            line-height: 1.4;
+        }
+        
+        .delete-media {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            z-index: 10;
+            opacity: 0;
+        }
+        
+        .media-item:hover .delete-media {
+            opacity: 1;
+        }
+        
+        .delete-media:hover {
+            background: rgba(255, 0, 0, 1);
+            transform: scale(1.1);
+        }
+        
+        /* ============================================
+           MODALE AJOUT MÉDIA
+           ============================================ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--dark-gray);
+            padding: var(--spacing-lg);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 20px 60px var(--gold-glow);
+            animation: slideInModal 0.4s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes slideInModal {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .modal-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+        }
+        
+        .close-modal {
+            background: transparent;
+            border: none;
+            color: var(--gold-primary);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-modal:hover {
+            color: var(--white);
+            transform: rotate(90deg);
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--medium-gray);
+            border: 2px solid var(--medium-gray);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        #preview-container {
+            margin-top: var(--spacing-sm);
+            text-align: center;
+        }
+        
+        #preview-container img,
+        #preview-container video {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            border: 2px solid var(--gold-primary);
+        }
+        
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--gold-primary) 0%, var(--orange-accent) 100%);
+            color: var(--black-bg);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            margin-top: var(--spacing-sm);
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.5);
+        }
+        
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--black-bg);
+            padding: var(--spacing-lg) var(--spacing-md);
+            border-top: 2px solid var(--gold-primary);
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .social-links a {
+            color: var(--gold-primary);
+            font-size: 2rem;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--gold-primary);
+            border-radius: 50%;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 30px var(--gold-glow);
+            background: var(--gold-primary);
+            color: var(--black-bg);
+        }
+        
+        .footer-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+        
+        .clear-gallery-btn {
+            padding: 0.75rem 2rem;
+            background: rgba(255, 0, 0, 0.2);
+            color: var(--white);
+            border: 2px solid #ff4444;
+            border-radius: 50px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .clear-gallery-btn:hover {
+            background: #ff4444;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 68, 68, 0.4);
+        }
+        
+        .copyright {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            margin-top: var(--spacing-md);
+        }
+        
+        .copyright strong {
+            color: var(--gold-primary);
+        }
+        
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .burger-menu {
+                display: flex;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: var(--spacing-lg);
+                transition: left var(--transition-medium);
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav a {
+                font-size: 1.5rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: var(--spacing-sm);
+            }
+            
+            section {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+            
+            .modal-content {
+                padding: var(--spacing-md);
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HEADER & NAVIGATION
+         ============================================ -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                Gold Soldier Gaming
+                <span class="logo-subtitle">PUBG Mobile</span>
+            </div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#hero">Accueil</a></li>
+                    <li><a href="#gallery">Galerie</a></li>
+                </ul>
+            </nav>
+            <div class="burger-menu" id="burger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HERO SECTION - PUBG MOBILE
+         ============================================ -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Gold Soldier Gaming</h1>
+            <h2>PUBG Mobile Hub</h2>
+            <h3>🎯 1V1 • 🔥 TDM • 🏆 Classique • 🎨 Spray • ⚡ WOW</h3>
+            <a href="#gallery" class="cta-button">Voir Ma Galerie</a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GALERIE MÉDIAS PUBG
+         Comment personnaliser :
+         - Les médias sont stockés dans localStorage
+         - Pour ajouter des photos/vidéos, utilisez le bouton "Ajouter"
+         - Catégories disponibles : Résultat 1V1, TDM, Classique, Spray, WOW
+         - Les images peuvent être uploadées depuis votre ordinateur
+         - Les vidéos YouTube peuvent être ajoutées via URL
+         ============================================ -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Galerie PUBG Mobile</h2>
+        
+        <button class="add-media-button" id="add-media-btn">+ Ajouter Capture / Vidéo</button>
+        
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Les médias seront chargés dynamiquement ici via JavaScript -->
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <!-- Remplacez # par vos vrais liens sociaux -->
+                <a href="#" title="Discord" aria-label="Discord">💬</a>
+                <a href="#" title="YouTube" aria-label="YouTube">▶️</a>
+                <a href="#" title="TikTok" aria-label="TikTok">🎵</a>
+                <a href="#" title="Instagram" aria-label="Instagram">📷</a>
+            </div>
+            
+            <div class="footer-buttons">
+                <button class="clear-gallery-btn" id="clear-gallery">🗑️ Vider la Galerie</button>
+            </div>
+            
+            <p class="copyright">
+                © 2024 <strong>Gold Soldier Gaming</strong> - PUBG Mobile<br>
+                Winner Winner Chicken Dinner 🏆🔥
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         MODALE AJOUT MÉDIA
+         ============================================ -->
+    <div class="modal" id="media-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ajouter un Média</h2>
+                <button class="close-modal" id="close-modal">×</button>
+            </div>
+            
+            <form id="media-form">
+                <div class="form-group">
+                    <label for="media-type">Type de Média</label>
+                    <select id="media-type" required>
+                        <option value="image">📷 Image / Screenshot</option>
+                        <option value="video">🎥 Vidéo locale</option>
+                        <option value="youtube">▶️ Vidéo YouTube</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="file-input-group">
+                    <label for="media-file">Sélectionner un fichier</label>
+                    <input type="file" id="media-file" accept="image/*,video/*">
+                </div>
+                
+                <div class="form-group" id="youtube-input-group" style="display: none;">
+                    <label for="youtube-url">URL YouTube</label>
+                    <input type="url" id="youtube-url" placeholder="https://www.youtube.com/watch?v=...">
+                    <small style="color: var(--light-gray); display: block; margin-top: 0.5rem;">
+                        Collez l'URL complète de la vidéo YouTube
+                    </small>
+                </div>
+                
+                <div id="preview-container"></div>
+                
+                <div class="form-group">
+                    <label for="media-title">Titre *</label>
+                    <input type="text" id="media-title" placeholder="Ex: Victoire Classique Erangel" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="media-description">Description</label>
+                    <textarea id="media-description" placeholder="Décris ce moment épique PUBG..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="media-category">Catégorie PUBG</label>
+                    <select id="media-category" required>
+                        <option value="resultat-1v1">🎯 Résultat 1V1</option>
+                        <option value="tdm">🔥 TDM (Team Deathmatch)</option>
+                        <option value="classique">🏆 Classique (Battle Royale)</option>
+                        <option value="spray">🎨 Spray / Contrôle de Recul</option>
+                        <option value="wow">⚡ WOW (Moments épiques)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-button">✨ Ajouter à la Galerie</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // ====================================
+        // IMAGES PUBG PAR DÉFAUT (Base64 encodées)
+        // ====================================
+        const pubgImages = {
+            tdmMatch: 'data:image/jpeg;base64,YOUR_TDM_IMAGE_BASE64',
+            classic: 'data:image/jpeg;base64,YOUR_CLASSIC_IMAGE_BASE64',
+            onev1: 'data:image/jpeg;base64,YOUR_1V1_IMAGE_BASE64',
+            mobile: 'data:image/jpeg;base64,YOUR_MOBILE_IMAGE_BASE64',
+            team: 'data:image/jpeg;base64,YOUR_TEAM_IMAGE_BASE64'
+        };
+        
+        // Médias PUBG par défaut avec images intégrées
+        const defaultMedia = [];
+        
+        // ====================================
+        // GESTION DU MENU BURGER (MOBILE)
+        // ====================================
+        const burgerMenu = document.getElementById('burger-menu');
+        const navMenu = document.getElementById('nav-menu');
+        
+        burgerMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            const spans = burgerMenu.querySelectorAll('span');
+            if (navMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translateY(8px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translateY(-8px)';
+            } else {
+                spans[0].style.transform = '';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = '';
+            }
+        });
+        
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const spans = burgerMenu.querySelectorAll('span');
+                spans[0].style.transform = '';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = '';
+            });
+        });
+        
+        // ====================================
+        // GESTION DE LA GALERIE MÉDIAS
+        // ====================================
+        
+        function getMediaFromStorage() {
+            const stored = localStorage.getItem('goldSoldierPubgMedia');
+            if (stored) {
+                return JSON.parse(stored);
+            } else {
+                saveMediaToStorage(defaultMedia);
+                return defaultMedia;
+            }
+        }
+        
+        function saveMediaToStorage(media) {
+            localStorage.setItem('goldSoldierPubgMedia', JSON.stringify(media));
+        }
+        
+        function displayGallery() {
+            const galleryGrid = document.getElementById('gallery-grid');
+            const media = getMediaFromStorage();
+            
+            galleryGrid.innerHTML = '';
+            
+            if (media.length === 0) {
+                galleryGrid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: var(--spacing-xl); color: var(--light-gray);">
+                        <h3 style="font-size: 2rem; color: var(--gold-primary); margin-bottom: 1rem;">Aucune capture pour le moment</h3>
+                        <p style="font-size: 1.2rem;">Clique sur "Ajouter Capture / Vidéo" pour commencer ta galerie PUBG Mobile ! 🎮</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            media.forEach((item, index) => {
+                const mediaCard = document.createElement('div');
+                mediaCard.className = 'media-item';
+                mediaCard.style.animationDelay = `${index * 0.1}s`;
+                
+                let mediaElement = '';
+                
+                if (item.type === 'image') {
+                    mediaElement = `<img src="${item.url}" alt="${item.title}" loading="lazy">`;
+                } else if (item.type === 'video') {
+                    mediaElement = `<video src="${item.url}" controls loading="lazy"></video>`;
+                } else if (item.type === 'youtube') {
+                    let videoId = item.url;
+                    if (item.url.includes('youtube.com') || item.url.includes('youtu.be')) {
+                        const urlParams = new URLSearchParams(new URL(item.url).search);
+                        videoId = urlParams.get('v') || item.url.split('/').pop();
+                    }
+                    mediaElement = `<iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen loading="lazy"></iframe>`;
+                }
+                
+                mediaCard.innerHTML = `
+                    ${mediaElement}
+                    <button class="delete-media" onclick="deleteMedia(${index})" title="Supprimer">×</button>
+                    <div class="media-info">
+                        <span class="media-category ${item.category}">${getCategoryLabel(item.category)}</span>
+                        <h3>${item.title}</h3>
+                        <p>${item.description || ''}</p>
+                    </div>
+                `;
+                
+                galleryGrid.appendChild(mediaCard);
+            });
+        }
+        
+        function getCategoryLabel(category) {
+            const labels = {
+                'resultat-1v1': '🎯 Résultat 1V1',
+                'tdm': '🔥 TDM',
+                'classique': '🏆 Classique',
+                'spray': '🎨 Spray',
+                'wow': '⚡ WOW'
+            };
+            return labels[category] || category;
+        }
+        
+        function deleteMedia(index) {
+            if (confirm('Supprimer ce média ?')) {
+                const media = getMediaFromStorage();
+                media.splice(index, 1);
+                saveMediaToStorage(media);
+                displayGallery();
+            }
+        }
+        
+        document.getElementById('clear-gallery').addEventListener('click', () => {
+            if (confirm('⚠️ Êtes-vous sûr de vouloir supprimer TOUS les médias de la galerie ?\n\nCette action est irréversible !')) {
+                localStorage.removeItem('goldSoldierPubgMedia');
+                displayGallery();
+            }
+        });
+        
+        // ====================================
+        // GESTION DE LA MODALE D'AJOUT
+        // ====================================
+        const modal = document.getElementById('media-modal');
+        const addMediaBtn = document.getElementById('add-media-btn');
+        const closeModalBtn = document.getElementById('close-modal');
+        const mediaForm = document.getElementById('media-form');
+        const mediaTypeSelect = document.getElementById('media-type');
+        const fileInputGroup = document.getElementById('file-input-group');
+        const youtubeInputGroup = document.getElementById('youtube-input-group');
+        const mediaFileInput = document.getElementById('media-file');
+        const previewContainer = document.getElementById('preview-container');
+        
+        addMediaBtn.addEventListener('click', () => {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            mediaForm.reset();
+            previewContainer.innerHTML = '';
+        }
+        
+        mediaTypeSelect.addEventListener('change', (e) => {
+            const type = e.target.value;
+            
+            if (type === 'youtube') {
+                fileInputGroup.style.display = 'none';
+                youtubeInputGroup.style.display = 'block';
+                mediaFileInput.removeAttribute('required');
+            } else {
+                fileInputGroup.style.display = 'block';
+                youtubeInputGroup.style.display = 'none';
+                mediaFileInput.setAttribute('required', 'required');
+                
+                if (type === 'image') {
+                    mediaFileInput.accept = 'image/*';
+                } else if (type === 'video') {
+                    mediaFileInput.accept = 'video/*';
+                }
+            }
+            
+            previewContainer.innerHTML = '';
+        });
+        
+        mediaFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            
+            reader.onload = (event) => {
+                const type = mediaTypeSelect.value;
+                previewContainer.innerHTML = '';
+                
+                if (type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = event.target.result;
+                    previewContainer.appendChild(img);
+                } else if (type === 'video') {
+                    const video = document.createElement('video');
+                    video.src = event.target.result;
+                    video.controls = true;
+                    previewContainer.appendChild(video);
+                }
+            };
+            
+            reader.readAsDataURL(file);
+        });
+        
+        mediaForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const type = mediaTypeSelect.value;
+            const title = document.getElementById('media-title').value;
+            const description = document.getElementById('media-description').value;
+            const category = document.getElementById('media-category').value;
+            
+            if (type === 'youtube') {
+                const youtubeUrl = document.getElementById('youtube-url').value;
+                if (!youtubeUrl) {
+                    alert('Veuillez entrer une URL YouTube valide');
+                    return;
+                }
+                
+                const newMedia = {
+                    type: 'youtube',
+                    url: youtubeUrl,
+                    title,
+                    description,
+                    category
+                };
+                
+                addMediaToGallery(newMedia);
+            } else {
+                const file = mediaFileInput.files[0];
+                if (!file) {
+                    alert('Veuillez sélectionner un fichier');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const newMedia = {
+                        type,
+                        url: event.target.result,
+                        title,
+                        description,
+                        category
+                    };
+                    
+                    addMediaToGallery(newMedia);
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        function addMediaToGallery(newMedia) {
+            const media = getMediaFromStorage();
+            media.unshift(newMedia);
+            saveMediaToStorage(media);
+            displayGallery();
+            closeModal();
+            
+            document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // ====================================
+        // INITIALISATION
+        // ====================================
+        document.addEventListener('DOMContentLoaded', () => {
+            displayGallery();
+        });
+        
+        window.deleteMedia = deleteMedia;
+        
+        // ====================================
+        // SMOOTH SCROLL
+        // ====================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
